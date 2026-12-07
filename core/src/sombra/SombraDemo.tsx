@@ -130,7 +130,7 @@ const Listening: React.FC<SP> = ({ t }) => {
       <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
         <S t={t} a={a} d="M240,760 L900,760 L900,820 L240,820 Z M240,760 L240,660 M900,760 L900,700" />
         <circle cx={330} cy={725} r={34} fill="none" stroke={INK} strokeWidth={6} opacity={appear(t, a + 0.6)} />
-        <circle cx={318} cy={722} r={5} fill={INK} opacity={appear(t, a + 1.2, 0.1)} /><circle cx={344} cy={722} r={5} fill={INK} opacity={appear(t, a + 1.2, 0.1)} />
+        <circle cx={318 + Math.sin(t * 2.1) * 6} cy={722} r={5} fill={INK} opacity={appear(t, a + 1.2, 0.1)} /><circle cx={344 + Math.sin(t * 2.1) * 6} cy={722} r={5} fill={INK} opacity={appear(t, a + 1.2, 0.1)} />
         <S t={t} a={a + 0.4} d="M1380,820 L1380,300 L1660,300 L1660,820" />
         <path d="M1400,820 L1400,320 L1430,320 L1430,820 Z" fill={INK} opacity={0.15 + 0.5 * appear(t, ps, 1.5)} />
         {[0, 1, 2, 3, 4].map((i) => <ellipse key={i} cx={1340 - i * 95} cy={i % 2 ? 900 : 940} rx={20} ry={34} fill={INK} opacity={appear(t, ps + i * 0.32, 0.15) * 0.8} />)}
@@ -162,7 +162,9 @@ const Apology: React.FC<SP> = ({ t }) => {
         </g>
         <g opacity={appear(t, s, 0.5)}>
           <S t={t} a={s} d="M300,800 L1000,800 L1000,860 L300,860 Z M300,800 L300,700 M1000,800 L1000,740" />
-          <Figure x={920} y={800} h={420} t={t} a={s + 0.2} face />
+          <g transform={`translate(${interpolate(t, [s, s + 2.2], [380, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease })}, ${Math.abs(Math.sin((t - s) * 5)) * -10 * (t < s + 2.2 ? 1 : 0)})`}>
+            <Figure x={920} y={800} h={420} t={t} a={s} face />
+          </g>
           <circle cx={400} cy={765} r={32} fill="none" stroke={INK} strokeWidth={6} opacity={appear(t, s + 0.4)} />
         </g>
       </svg>
@@ -188,7 +190,9 @@ const Rule1: React.FC<SP> = ({ t }) => {
   const eye = (cx: number) => (
     <g key={cx}>
       <path d={`M${cx - 170},540 Q${cx},${420 - wide * 60} ${cx + 170},540 Q${cx},${660 + wide * 60} ${cx - 170},540 Z`} fill="none" stroke={INK} strokeWidth={7} />
-      <circle cx={cx + Math.sin(t * 0.7) * 6} cy={540} r={52 - wide * 34} fill={wide > 0.5 ? RED : INK} />
+      <circle cx={cx + (wide > 0.5 ? 0 : Math.sin(t * 1.3) * 70 + (random("lk" + Math.floor(t / 1.7)) - 0.5) * 50)} cy={540 + Math.cos(t * 0.9) * 18 * (1 - wide)} r={52 - wide * 34} fill={wide > 0.5 ? RED : INK} />
+      <rect x={cx - 175} y={420} width={350} height={240 * (((t * 10) % 37) < 1.6 && wide < 0.5 ? 1 : 0)} fill={BG} />
+      <path d={`M${cx - 170},540 L${cx + 170},540`} stroke={INK} strokeWidth={7} opacity={((t * 10) % 37) < 1.6 && wide < 0.5 ? 1 : 0} />
     </g>
   );
   return (
@@ -389,7 +393,11 @@ export const SombraDemo: React.FC = () => {
           if (t < from || t >= to) return null;
           const fadeIn = interpolate(t, [from, from + 0.25], [0, 1], { extrapolateRight: "clamp" });
           const fadeOut = interpolate(t, [to - 0.25, to], [1, 0], { extrapolateLeft: "clamp" });
-          return <AbsoluteFill key={i} style={{ opacity: Math.min(fadeIn, fadeOut) }}><C t={t} /></AbsoluteFill>;
+          const k = interpolate(t, [from, to], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+          const dir = i % 2 ? 1 : -1;
+          const cam = `scale(${1.0 + 0.09 * Easing.inOut(Easing.quad)(k)}) translate(${dir * 28 * k}px, ${-14 * k}px) rotate(${dir * 0.6 * k}deg)`;
+          const flick = random("fl" + Math.floor(t * 6)) > 0.93 ? 0.55 : 1;
+          return <AbsoluteFill key={i} style={{ opacity: Math.min(fadeIn, fadeOut) * flick, transform: cam }}><C t={t} /></AbsoluteFill>;
         })}
       </AbsoluteFill>
       <VHS t={t} frame={frame} />
