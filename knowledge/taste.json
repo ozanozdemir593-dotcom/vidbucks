@@ -1,5 +1,76 @@
-{"rules": [
- {"id": "joins-vary", "text": "Transitions, entrances and sounds vary across the film; the same join or whoosh on every beat is a note the user already gave (2026-11-17).", "check": "look", "severity": "WARN", "since": "2026-11-17", "from": "user note: use different transition styles"},
- {"id": "news-shows-sources", "text": "News films show the researched sources on screen (article captures with the spoken line highlighted, posts, footage) and change their edit per section; no picture repeats without a reason.", "check": "look", "profiles": ["board", "motion", "vlog"], "since": "2026-11-18", "from": "user note on the NSA film v1"},
- {"id": "real-footage-over-cards", "text": "Prefer real footage and real pictures to static designed cards when the story has them.", "check": "look", "since": "2026-11-18", "from": "user note on the NSA film v1"}
-]}
+{
+ "rules": [
+  {
+   "id": "joins-vary",
+   "text": "Transitions, entrances and sounds vary across the film; the same join or whoosh on every beat is a note the user already gave (2026-11-17).",
+   "check": "look",
+   "severity": "WARN",
+   "since": "2026-11-17",
+   "from": "user note: use different transition styles"
+  },
+  {
+   "id": "news-shows-sources",
+   "text": "News films show the researched sources on screen (article captures with the spoken line highlighted, posts, footage) and change their edit per section; no picture repeats without a reason.",
+   "check": "look",
+   "profiles": [
+    "board",
+    "motion",
+    "vlog"
+   ],
+   "since": "2026-11-18",
+   "from": "user note on the NSA film v1"
+  },
+  {
+   "id": "real-footage-over-cards",
+   "text": "Prefer real footage and real pictures to static designed cards when the story has them.",
+   "check": "look",
+   "since": "2026-11-18",
+   "from": "user note on the NSA film v1"
+  },
+  {
+   "id": "no-hiss",
+   "text": "Ses tertemiz olsun: cızırtı, tape hiss, VHS static, tape-tear gibi gürültü efektleri kullanma (horror_clean kütüphanesi).",
+   "check": "look",
+   "values": {},
+   "severity": "FAIL",
+   "since": "2026-12-07",
+   "from": "user note 2026-12-07"
+  },
+  {
+   "id": "dry-sfx",
+   "text": "Yankı yok: efektler kuru (reverb çok az), anlatım sesi kuru ve net.",
+   "check": "look",
+   "values": {},
+   "severity": "FAIL",
+   "since": "2026-12-07",
+   "from": "user note 2026-12-07"
+  },
+  {
+   "id": "realistic-voice",
+   "text": "Anlatıcı gerçekçi, insan gibi olsun (robotik TTS yok); Portekizce.",
+   "check": "look",
+   "values": {},
+   "severity": "FAIL",
+   "since": "2026-12-07",
+   "from": "user note 2026-12-07"
+  },
+  {
+   "id": "no-repeat-sfx",
+   "text": "Aynı efekt örneği bir videoda iki kez kullanılmaz (döngü yatakları ve anlam gereği tekrar eden saat vuruşu hariç).",
+   "check": "look",
+   "values": {},
+   "severity": "WARN",
+   "since": "2026-12-07",
+   "from": "user note 2026-12-07"
+  },
+  {
+   "id": "highlight-named",
+   "text": "Anlatımda adı geçen karakter veya nesne o anda vurgulanır (kırmızı parlama + hafif büyüme).",
+   "check": "look",
+   "values": {},
+   "severity": "WARN",
+   "since": "2026-12-07",
+   "from": "user note 2026-12-07"
+  }
+ ]
+}

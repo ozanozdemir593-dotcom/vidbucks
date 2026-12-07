@@ -36,6 +36,16 @@ const glitchAmt = (t: number) => {
   return g;
 };
 
+
+// emphasis: a character/object glows red and swells slightly while the narration names it
+const hiAmt = (t: number, times: number[]) => times.reduce((m, a) => Math.max(m, interpolate(t - a, [-0.05, 0.15, 1.4, 1.9], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })), 0);
+const Hi: React.FC<{ t: number; on: number[]; cx: number; cy: number; children: React.ReactNode }> = ({ t, on, cx, cy, children }) => {
+  const h = hiAmt(t, on);
+  return (
+    <g style={{ filter: h > 0.01 ? `drop-shadow(0 0 ${3 + 3 * h}px rgba(211,22,42,${h})) drop-shadow(0 0 ${10 + 18 * h}px rgba(211,22,42,${0.9 * h}))` : undefined }} transform={`translate(${cx},${cy}) scale(${1 + 0.07 * h}) translate(${-cx},${-cy})`}>{children}</g>
+  );
+};
+
 // ---------- drawing primitives ----------
 const S: React.FC<{ d: string; t: number; a: number; dur?: number; color?: string; w?: number; len?: number; fill?: string }> = ({ d, t, a, dur = 0.9, color = INK, w = 6, len = 2000, fill = "none" }) => (
   <path d={d} fill={fill} stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={len} strokeDashoffset={len * draw(t, a, dur)} />
@@ -92,8 +102,8 @@ const Father: React.FC<SP> = ({ t }) => {
     <AbsoluteFill>
       <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
         <S t={t} a={a} d="M120,860 L1800,860" w={4} />
-        <Figure x={620} y={860} h={560} t={t} a={a + 0.1} face />
-        <Figure x={1180} y={860} h={250} t={t} a={a + 0.8} />
+        <Hi t={t} on={[at("pai", 1), g]} cx={620} cy={580}><Figure x={620} y={860} h={560} t={t} a={a + 0.1} face /></Hi>
+        <Hi t={t} on={[c1, c2]} cx={1180} cy={735}><Figure x={1180} y={860} h={250} t={t} a={a + 0.8} /></Hi>
         {[0, 1, 2].map((k) => <path key={k} d={`M${720 + k * 6},${360 + k * 40} L${830 + k * 30},${330 + k * 45}`} stroke={RED} strokeWidth={6} opacity={yell} strokeLinecap="round" />)}
         <ellipse cx={620} cy={870} rx={240 + 60 * appear(t, c1, 1.5)} ry={26} fill="#000" opacity={0.9} />
       </svg>
@@ -112,7 +122,7 @@ const Receipt: React.FC<SP> = ({ t }) => {
   return (
     <AbsoluteFill>
       <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
-        <S t={t} a={a} dur={1.2} len={3200} d="M660,120 L1260,120 L1260,880 L1230,910 L1200,880 L1170,910 L1140,880 L1110,910 L1080,880 L1050,910 L1020,880 L990,910 L960,880 L930,910 L900,880 L870,910 L840,880 L810,910 L780,880 L750,910 L720,880 L690,910 L660,880 Z" />
+        <Hi t={t} on={[c]} cx={960} cy={510}><S t={t} a={a} dur={1.2} len={3200} d="M660,120 L1260,120 L1260,880 L1230,910 L1200,880 L1170,910 L1140,880 L1110,910 L1080,880 L1050,910 L1020,880 L990,910 L960,880 L930,910 L900,880 L870,910 L840,880 L810,910 L780,880 L750,910 L720,880 L690,910 L660,880 Z" /></Hi>
       </svg>
       <div style={{ position: "absolute", left: 700, width: 520, top: 190, fontFamily: VT, color: INK, fontSize: 36, lineHeight: 1.7 }}>
         <div style={{ textAlign: "center", fontSize: 46, opacity: appear(t, a + 0.8) }}>RECIBO · INFÂNCIA</div>
@@ -128,18 +138,18 @@ const Listening: React.FC<SP> = ({ t }) => {
   return (
     <AbsoluteFill>
       <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
-        <S t={t} a={a} d="M240,760 L900,760 L900,820 L240,820 Z M240,760 L240,660 M900,760 L900,700" />
-        <circle cx={330} cy={725} r={34} fill="none" stroke={INK} strokeWidth={6} opacity={appear(t, a + 0.6)} />
+        <Hi t={t} on={[at("crianca", 3)]} cx={400} cy={740}><S t={t} a={a} d="M240,760 L900,760 L900,820 L240,820 Z M240,760 L240,660 M900,760 L900,700" />
+        <circle cx={330} cy={725} r={34} fill="none" stroke={INK} strokeWidth={6} opacity={appear(t, a + 0.6)} /></Hi>
         <circle cx={318 + Math.sin(t * 2.1) * 6} cy={722} r={5} fill={INK} opacity={appear(t, a + 1.2, 0.1)} /><circle cx={344 + Math.sin(t * 2.1) * 6} cy={722} r={5} fill={INK} opacity={appear(t, a + 1.2, 0.1)} />
-        <S t={t} a={a + 0.4} d="M1380,820 L1380,300 L1660,300 L1660,820" />
+        <Hi t={t} on={[ps]} cx={1520} cy={560}><S t={t} a={a + 0.4} d="M1380,820 L1380,300 L1660,300 L1660,820" /></Hi>
         <path d="M1400,820 L1400,320 L1430,320 L1430,820 Z" fill={INK} opacity={0.15 + 0.5 * appear(t, ps, 1.5)} />
         {[0, 1, 2, 3, 4].map((i) => <ellipse key={i} cx={1340 - i * 95} cy={i % 2 ? 900 : 940} rx={20} ry={34} fill={INK} opacity={appear(t, ps + i * 0.32, 0.15) * 0.8} />)}
         <g opacity={appear(t, v, 0.2)} stroke={RED} strokeWidth={6} fill="none">
           {[0, 1, 2].map((i) => <path key={i} d={`M${1700 + i * 30},${470 - i * 20} q${20 + i * 10},${60 + i * 20} 0,${120 + i * 40}`} />)}
         </g>
-        <g opacity={appear(t, k, 0.2)} transform={`translate(1500, 560) rotate(${Math.sin(t * 18) * 6})`} stroke={INK} strokeWidth={6} fill="none">
+        <Hi t={t} on={[k]} cx={1550} cy={560}><g opacity={appear(t, k, 0.2)} transform={`translate(1500, 560) rotate(${Math.sin(t * 18) * 6})`} stroke={INK} strokeWidth={6} fill="none">
           <circle cx={0} cy={0} r={26} /><path d="M26,0 L110,0 M80,0 L80,24 M100,0 L100,18" />
-        </g>
+        </g></Hi>
       </svg>
       <div style={{ position: "absolute", left: 200, top: 170, fontFamily: OSWALD, fontWeight: 600, fontSize: 64, color: INK, textTransform: "uppercase", lineHeight: 1.2 }}>
         <div style={{ opacity: appear(t, ps) }}>Os passos.</div>
@@ -157,13 +167,13 @@ const Apology: React.FC<SP> = ({ t }) => {
     <AbsoluteFill>
       <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
         <g transform={`translate(${knock},0)`} opacity={1 - appear(t, s, 0.5)}>
-          <S t={t} a={a} d="M760,900 L760,200 L1160,200 L1160,900" />
+          <Hi t={t} on={[b]} cx={960} cy={550}><S t={t} a={a} d="M760,900 L760,200 L1160,200 L1160,900" /></Hi>
           <circle cx={1110} cy={560} r={14} fill={INK} opacity={appear(t, a + 0.6)} />
         </g>
         <g opacity={appear(t, s, 0.5)}>
           <S t={t} a={s} d="M300,800 L1000,800 L1000,860 L300,860 Z M300,800 L300,700 M1000,800 L1000,740" />
           <g transform={`translate(${interpolate(t, [s, s + 2.2], [380, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease })}, ${Math.abs(Math.sin((t - s) * 5)) * -10 * (t < s + 2.2 ? 1 : 0)})`}>
-            <Figure x={920} y={800} h={420} t={t} a={s} face />
+            <Hi t={t} on={[md]} cx={920} cy={590}><Figure x={920} y={800} h={420} t={t} a={s} face /></Hi>
           </g>
           <circle cx={400} cy={765} r={32} fill="none" stroke={INK} strokeWidth={6} opacity={appear(t, s + 0.4)} />
         </g>
@@ -199,7 +209,7 @@ const Rule1: React.FC<SP> = ({ t }) => {
     <AbsoluteFill>
       <RuleCard t={t} n={1} s={s} />
       <AbsoluteFill style={{ opacity: appear(t, b, 0.4) }}>
-        <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>{[700, 1220].map(eye)}</svg>
+        <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}><Hi t={t} on={[at("olhos", 5), q]} cx={960} cy={540}>{[700, 1220].map(eye)}</Hi></svg>
         <Big t={t} o={1} size={84} y={-330}>Não olhe nos olhos dele.</Big>
         <Big t={t} o={wide} size={74} y={330} color={RED}>Ela quer ver.</Big>
       </AbsoluteFill>
@@ -215,7 +225,7 @@ const Rule2: React.FC<SP> = ({ t }) => {
       <RuleCard t={t} n={2} s={s} />
       <AbsoluteFill style={{ opacity: appear(t, b, 0.4) }}>
         <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
-          <path d="M560,380 L1360,380 Q1400,380 1400,420 L1400,620 Q1400,660 1360,660 L900,660 L820,760 L830,660 L560,660 Q520,660 520,620 L520,420 Q520,380 560,380 Z" fill="none" stroke={INK} strokeWidth={6} />
+          <Hi t={t} on={[at("frase", 6)]} cx={960} cy={540}><path d="M560,380 L1360,380 Q1400,380 1400,420 L1400,620 Q1400,660 1360,660 L900,660 L820,760 L830,660 L560,660 Q520,660 520,620 L520,420 Q520,380 560,380 Z" fill="none" stroke={INK} strokeWidth={6} /></Hi>
           <path d={`M580,520 L${580 + 760 * strike},520`} stroke={RED} strokeWidth={16} strokeLinecap="round" />
         </svg>
         <Big t={t} o={1} size={110} y={-20}>"Está tudo bem."</Big>
@@ -236,13 +246,13 @@ const Rule3: React.FC<SP> = ({ t }) => {
         <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
           <S t={t} a={b} dur={1.2} len={2600} d="M560,1000 L560,560 Q560,360 760,360 L1160,360 Q1360,360 1360,560 L1360,1000" />
           <S t={t} a={b + 0.4} d="M760,360 L760,300 M1160,360 L1160,300" w={4} />
-          {Array.from({ length: fingers }).map((_, i) => (
+          <Hi t={t} on={[at("dedos", 7), at("dedos", 7, 1)]} cx={960} cy={560}>{Array.from({ length: fingers }).map((_, i) => (
             <g key={i} opacity={shown(i)}>
               <path d={`M${720 + i * 95},640 L${730 + i * 95},${520 - (i === 5 ? 50 : 0)}`} stroke={i === 5 ? RED : INK} strokeWidth={22} strokeLinecap="round" />
               <text x={730 + i * 95} y={460 - (i === 5 ? 50 : 0)} textAnchor="middle" fill={i === 5 ? RED : INK} fontFamily={VT} fontSize={70}>{i + 1}</text>
             </g>
           ))}
-          <path d="M690,640 Q1000,720 1290,640" stroke={INK} strokeWidth={10} fill="none" opacity={shown(0)} />
+          <path d="M690,640 Q1000,720 1290,640" stroke={INK} strokeWidth={10} fill="none" opacity={shown(0)} /></Hi>
         </svg>
         <Big t={t} o={1} size={72} y={-410}>Conte os dedos nas suas costas.</Big>
       </AbsoluteFill>
@@ -258,11 +268,11 @@ const Clock: React.FC<SP> = ({ t }) => {
   return (
     <AbsoluteFill>
       <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
-        <circle cx={960} cy={520} r={260} fill={flash > 0.1 ? "#2a0507" : "none"} stroke={INK} strokeWidth={8} strokeDasharray={1700} strokeDashoffset={1700 * draw(t, a, 0.8)} />
+        <Hi t={t} on={[at("relogio", 8)]} cx={960} cy={520}><circle cx={960} cy={520} r={260} fill={flash > 0.1 ? "#2a0507" : "none"} stroke={INK} strokeWidth={8} strokeDasharray={1700} strokeDashoffset={1700 * draw(t, a, 0.8)} />
         {Array.from({ length: 12 }).map((_, i) => <path key={i} d={ang(i * 30, 260).replace("M960,520", `M${960 + Math.sin((i * Math.PI) / 6) * 225},${520 - Math.cos((i * Math.PI) / 6) * 225}`)} stroke={INK} strokeWidth={6} opacity={appear(t, a + 0.5)} />)}
         <path d={ang(90 - 2.5, 140)} stroke={INK} strokeWidth={12} strokeLinecap="round" opacity={appear(t, a + 0.7)} />
         <path d={ang(354, 210)} stroke={INK} strokeWidth={8} strokeLinecap="round" opacity={appear(t, a + 0.7)} />
-        <path d={ang(sec * 6 + 300, 230)} stroke={RED} strokeWidth={4} opacity={appear(t, a + 0.7)} />
+        <path d={ang(sec * 6 + 300, 230)} stroke={RED} strokeWidth={4} opacity={appear(t, a + 0.7)} /></Hi>
       </svg>
       <div style={{ position: "absolute", left: 120, top: 380, fontFamily: OSWALD, fontWeight: 700, fontSize: 82, color: INK, textTransform: "uppercase", lineHeight: 1.15 }}>
         <div style={{ opacity: appear(t, m) }}>Não se mexa.</div>
@@ -280,7 +290,7 @@ const FrontDoor: React.FC<SP> = ({ t }) => {
     <AbsoluteFill>
       <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
         <S t={t} a={a} dur={1.4} len={3000} d="M200,300 L420,300 L420,420 L640,420 L640,540 L860,540 L860,660 L1080,660 L1080,780 L1300,780 L1300,900 L1800,900" />
-        <S t={t} a={a + 0.5} d="M1450,900 L1450,500 L1700,500 L1700,900" />
+        <Hi t={t} on={[pf]} cx={1575} cy={700}><S t={t} a={a + 0.5} d="M1450,900 L1450,500 L1700,500 L1700,900" /></Hi>
         <path d={`M1450,500 L${1450 + 250 * open},${500 - 30 * open} L${1450 + 250 * open},${900 + 30 * open} L1450,900 Z`} fill={INK} opacity={0.85 * open} />
         <path d={`M1450,900 L${1450 - 700 * open},1080 L${1450 + 260 * open},1080 L1700,900 Z`} fill={INK} opacity={0.12 * open} />
         <Figure x={1575} y={900} h={340} t={t} a={pf + 0.9} color={BG} />
@@ -297,12 +307,12 @@ const Smile: React.FC<SP> = ({ t }) => {
     <AbsoluteFill>
       <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
         <S t={t} a={a} d="M260,820 L1660,820 L1660,880 L260,880 Z" />
-        <S t={t} a={a + 0.4} d="M960,820 L960,420" />
+        <Hi t={t} on={[at("coisa", 10), sr]} cx={960} cy={560}><S t={t} a={a + 0.4} d="M960,820 L960,420" />
         <circle cx={960} cy={330} r={92} fill={BG} stroke={INK} strokeWidth={7} strokeDasharray={600} strokeDashoffset={600 * draw(t, a + 0.3, 0.6)} />
         <circle cx={925} cy={312} r={9} fill={INK} opacity={appear(t, a + 0.8)} /><circle cx={995} cy={312} r={9} fill={INK} opacity={appear(t, a + 0.8)} />
         <path d={`M${960 - 20 - 50 * w},${350} Q960,${360 + 70 * w} ${960 + 20 + 50 * w},${350}`} stroke={RED} strokeWidth={7} fill="none" opacity={w > 0.02 ? 1 : 0} />
         {Array.from({ length: 7 }).map((_, i) => { const x = 960 - 54 * w + i * 18 * w; return <path key={i} d={`M${x},${352} L${x},${352 + 22 * w * Math.sin(((i + 1) / 8) * Math.PI)}`} stroke={RED} strokeWidth={3} opacity={w} />; })}
-        <S t={t} a={a + 0.6} d="M960,500 L820,620 M960,500 L1100,620 M960,700 L840,820 M960,700 L1080,820" />
+        <S t={t} a={a + 0.6} d="M960,500 L820,620 M960,500 L1100,620 M960,700 L840,820 M960,700 L1080,820" /></Hi>
       </svg>
       <Big t={t} o={appear(t, tb, 0.5) * 0.85} size={60} y={400}>Está tudo bem?</Big>
     </AbsoluteFill>
@@ -365,8 +375,8 @@ const VHS: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const clock = `03:${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <AbsoluteFill style={{ background: "repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 2px, transparent 4px)" }} />
-      <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, opacity: 0.09 + 0.25 * g }}>
+      <AbsoluteFill style={{ background: "repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 2px, transparent 4px)" }} />
+      <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, opacity: 0.03 + 0.2 * g }}>
         <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={frame % 97} /><feColorMatrix type="saturate" values="0" /></filter>
         <rect width="1920" height="1080" filter="url(#n)" />
       </svg>

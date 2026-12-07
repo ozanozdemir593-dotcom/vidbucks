@@ -46,10 +46,18 @@ def find(phrase, para=None, nth=0):
     return hits[nth]
 
 # ---------- audio ----------
+from math import gcd
+from scipy.signal import resample_poly
+CLEAN_LIB = CORE / "public" / "audio-lib" / "horror_clean"
+FOLEY = CORE / "public" / "audio-lib" / "horror" / "foley"
+
+def to_sr(x, r):
+    if r == SR: return x
+    g = gcd(int(r), SR)
+    return resample_poly(x, SR // g, int(r) // g, axis=0)
+
 narr, sr = sf.read(PUB / "narration.wav", always_2d=True)
-if sr != SR:
-    idx = np.arange(0, len(narr), sr / SR)
-    narr = np.stack([np.interp(idx, np.arange(len(narr)), narr[:, c]) for c in range(narr.shape[1])], 1)
+narr = to_sr(narr, sr)
 L = int((total + 0.5) * SR)
 voice = np.zeros((L, 2)); bed = np.zeros((L, 2)); fx = np.zeros((L, 2))
 for i, p in enumerate(paras):
@@ -57,19 +65,22 @@ for i, p in enumerate(paras):
     seg = narr[a:b]; seg = np.repeat(seg, 2, 1) if seg.shape[1] == 1 else seg
     s = int(P[i]["s"] * SR); voice[s:s + len(seg)] += seg[: L - s]
 
-cache = {}
+cache, used = {}, []
+REPEAT_OK = {"drone_bed_01", "drone_bed_03", "clock_tick_loop", "cold_piano_02"}  # beds/loops and the clock's three strikes
 def load(name):
     if name not in cache:
-        f = LIB / f"{name}.wav"
-        if not f.exists(): f = LIB / "foley" / f"{name}.wav"
+        f = CLEAN_LIB / f"{name}.wav"
+        if not f.exists(): f = FOLEY / f"{name}.wav"
         x, r = sf.read(f, always_2d=True)
-        if r != SR:
-            idx = np.arange(0, len(x), r / SR); x = np.stack([np.interp(idx, np.arange(len(x)), x[:, c]) for c in range(x.shape[1])], 1)
+        x = to_sr(x, r)
         cache[name] = np.repeat(x, 2, 1) if x.shape[1] == 1 else x
     return cache[name]
 
-def place(buf, name, at, db=0.0, length=None, fade_out=0.3):
+def place(buf, name, at, db=0.0, length=None, fade_out=0.3, semis=0.0):
+    if name in used and name not in REPEAT_OK: raise SystemExit(f"sound used twice: {name}")
+    used.append(name)
     x = load(name).copy()
+    if semis: x = to_sr(x, int(SR * 2 ** (semis / 12)))
     if length: x = x[: int(length * SR)]
     n = int(fade_out * SR)
     if n and len(x) > n: x[-n:] *= np.linspace(1, 0, n)[:, None]
@@ -83,62 +94,54 @@ def loop(buf, name, a, b, db):
 cues = []  # visual cue list for Remotion: {t, kind, text?}
 def cue(t, kind, **kw): cues.append({"t": round(t, 3), "kind": kind, **kw})
 
-# cold open
-place(fx, "vhs_static_02", 0.0, -8); place(fx, "tape_tear_02", 0.05, -6)
-place(bed, "music_box_lullaby_02", 0.3, -14)
-place(fx, "tape_tear_01", COLD_OPEN - 0.25, -6)
-t = find("nao aceite", 0)["s"]; place(fx, "sub_boom_01", t, -3); place(fx, "tape_tear_03", t, -9); cue(t, "glitch")
+# cold open: a quiet music box, a dark whoosh into the hook
+place(bed, "music_box_lullaby_02", 0.2, -16)
+place(fx, "dark_whoosh_01", COLD_OPEN - 0.6, -12)
+t = find("nao aceite", 0)["s"]; place(fx, "sub_boom_01", t, -4); cue(t, "glitch")
 # drone bed from the end of the hook, dropped to silence before each rule and before the reveal
-silences = []
-for i in (5, 6, 7):
-    silences.append((P[i]["s"] - 1.4, P[i]["s"] + 0.1))
-silences.append((P[11]["s"] - 1.1, P[11]["s"] + 0.2))
+silences = [(P[i]["s"] - 1.4, P[i]["s"] + 0.1) for i in (5, 6, 7)] + [(P[11]["s"] - 1.1, P[11]["s"] + 0.2)]
 segs, start = [], P[1]["s"] - 0.8
 for a, b in silences + [(P[12]["s"] - 0.2, total)]:
     segs.append((start, a)); start = b
 for a, b in segs:
-    if b - a > 0.5: loop(bed, "drone_bed_01" if a < P[8]["s"] else "drone_bed_03", a, b, -1)
-place(bed, "tape_hiss_roomtone", 0, 6); place(bed, "tape_hiss_roomtone", 29.5, 6); place(bed, "tape_hiss_roomtone", 59, 6); place(bed, "tape_hiss_roomtone", 88.5, 6)
+    if b - a > 0.5: loop(bed, "drone_bed_01" if a < P[8]["s"] else "drone_bed_03", a, b, -4)
 
-t = find("culpa tambem era sua", 1)["s"]; place(fx, "sub_boom_03", t + .2, -10)
-t = find("conta", 2)["s"]; place(fx, "cold_piano_03", t, -12)
-t = find("passos", 3)["s"]; place(fx, "footsteps_shuffle_hall", t - .2, -12, length=3.2)
-t = find("chave", 3)["s"]; place(fx, "keys_jingle", t, -10)
-t = find("bater na porta", 4)["s"]; place(fx, "door_knock_slow", t + .3, -4); place(fx, "door_knock_slow", t + 1.0, -5)
-t = find("me desculpa filho", 4)["s"]; place(fx, "heartbeat_slow", t - .5, -12); place(fx, "whispers_layered", t + .9, -18, length=3)
-for i, rid in ((5, 1), (6, 2), (7, 3)):
-    place(fx, "riser_01", P[i]["s"] - 2.0, -14, fade_out=0.02)
-    place(fx, "sub_boom_02" if rid != 2 else "sub_boom_04", P[i]["s"], -2); place(fx, "cold_piano_0%d" % rid, P[i]["s"] + .05, -12)
+t = find("conta", 2)["s"]; place(fx, "cold_piano_03", t, -14)
+t = find("passos", 3)["s"]; place(fx, "footsteps_shuffle_hall", t - .2, -14, length=3.2)
+t = find("chave", 3)["s"]; place(fx, "keys_jingle", t, -12)
+t = find("bater na porta", 4)["s"]; place(fx, "door_knock_slow", t + .3, -6)
+t = find("me desculpa filho", 4)["s"]; place(fx, "heartbeat_slow", t - .5, -14)
+for i, rid, riser, hit in ((5, 1, "riser_01", "sub_boom_02"), (6, 2, "riser_02", "sub_boom_04"), (7, 3, "riser_03", "braam_03")):
+    place(fx, riser, P[i]["s"] - 2.0, -18, fade_out=0.02, length=2.0)
+    place(fx, hit, P[i]["s"], -4 if hit.startswith("sub") else -9)
     cue(P[i]["s"], "rule", n=rid)
-t = find("ela quer ver", 5)["s"]; place(fx, "breathing_close", t - .3, -14, length=3)
-t = find("tudo bem", 6)["s"]; place(fx, "tape_tear_03", t, -10); cue(t, "glitch")
-t = find("dedos", 7)["s"]; place(fx, "metal_shriek_01", t, -20, length=1.4)
+t = find("tudo bem", 6)["s"]; place(fx, "dark_whoosh_02", t - .3, -14); cue(t, "glitch")
+t = find("dedos", 7)["s"]; place(fx, "heartbeat_fast", t, -16, length=4.5, fade_out=1.0)
 t = find("deveria ter", 7)["e"]; place(fx, "sub_boom_03", t, -8)
-a = P[8]["s"]; loop(fx, "clock_tick_loop", a, P[9]["s"] - .1, -6)
+a = P[8]["s"]; loop(fx, "clock_tick_loop", a, P[9]["s"] - .1, -10)
 t = find("tres vezes", 8)["e"]
-for k in range(3): place(fx, "cold_piano_02", t + .25 + k * .55, -16, length=1.0)
-t = find("porta da frente", 9)["s"]; place(fx, "door_creak_open", t, -6)
-t = find("gritando", 9)["s"]; place(fx, "braam_01", t, -6); cue(t, "glitch")
-t = find("sorrindo", 10)["s"]; place(fx, "heartbeat_fast", t - .3, -10, length=5); place(fx, "whispers_layered", t, -16, length=3)
-place(fx, "tape_stop_01", P[11]["s"] - 1.2, -8)
-t = find("pediu desculpas", 11)["s"]; place(fx, "braam_02", t, -3); place(fx, "tape_tear_04", t, -8); place(fx, "sub_boom_02", t, -4); cue(t, "glitch")
-place(bed, "music_box_wind_down", P[12]["s"] + .2, -16)
-place(fx, "vhs_static_03", P[12]["e"] + 0.4, -10); place(fx, "tape_tear_05", total - 0.6, -8)
+for k in range(3): place(fx, "cold_piano_02", t + .25 + k * .6, -16, length=1.0)
+t = find("porta da frente", 9)["s"]; place(fx, "door_creak_open", t, -8)
+t = find("gritando", 9)["s"]; place(fx, "braam_01", t, -8); cue(t, "glitch")
+t = find("sorrindo", 10)["s"]; place(fx, "whispers_layered", t, -20, length=3)
+place(fx, "tape_stop_01", P[11]["s"] - 1.2, -12)
+t = find("pediu desculpas", 11)["s"]; place(fx, "braam_02", t, -5); cue(t, "glitch")
+place(bed, "music_box_wind_down", P[12]["s"] + .2, -18)
 
-# duck bed under voice (side-chain style, 120 ms attack / 400 ms release)
+# duck bed under voice
 env = np.abs(voice).max(1); k = int(0.05 * SR)
 env = np.convolve(env, np.ones(k) / k, "same")
-duck = np.where(env > 0.02, 10 ** (-6 / 20), 1.0)
-for i in range(1, len(duck)):  # smooth
+duck = np.where(env > 0.02, 10 ** (-8 / 20), 1.0)
+for i in range(1, len(duck)):
     a = 0.0006 if duck[i] < duck[i - 1] else 0.00006
     duck[i] = duck[i - 1] + (duck[i] - duck[i - 1]) * a * 48
-mix = voice * 1.0 + bed * 0.55 * duck[:, None] + fx * 0.8
-mix = np.tanh(mix * 0.9) / 0.9
-pre = PUB / "mix_pre.wav"; sf.write(pre, mix.astype(np.float32), SR)
+mix = voice * 1.0 + bed * 0.5 * duck[:, None] + fx * 0.75
+pre = PUB / "mix_pre.wav"; sf.write(pre, mix.astype(np.float32), SR, subtype="FLOAT")
 out = PUB / "mix.wav"
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(pre), "-af",
-                "loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.85:level=false", "-ar", str(SR), str(out)], check=True)
+                "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(SR), str(out)], check=True)
 pre.unlink()
+print("sounds:", ", ".join(sorted(set(used))))
 
 # ---------- timeline for Remotion ----------
 sents = []

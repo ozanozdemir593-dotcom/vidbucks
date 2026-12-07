@@ -11,7 +11,9 @@ from scipy import signal
 import soundfile as sf
 
 SR = 48000
-OUT = pathlib.Path(__file__).resolve().parent.parent / "public" / "audio-lib" / "horror"
+import os
+CLEAN = os.environ.get("HORROR_CLEAN") == "1"  # dry, hiss-free variant: tiny reverb, no static/hiss/tape noise
+OUT = pathlib.Path(__file__).resolve().parent.parent / "public" / "audio-lib" / ("horror_clean" if CLEAN else "horror")
 OUT.mkdir(parents=True, exist_ok=True)
 rng = np.random.default_rng(1313)
 index = []
@@ -30,6 +32,7 @@ def fade(x, a=0.005, b=0.05):
 
 
 def reverb(x, secs=2.5, wet=0.35, damp=3000):
+    if CLEAN: secs, wet = min(secs, 0.8), min(wet, 0.08)
     n = int(secs * SR)
     ir = rng.standard_normal((n, 2)) * env_exp(n, 6.9 / secs)[:, None]
     ir = np.stack([lp(ir[:, 0], damp), lp(ir[:, 1], damp)], 1)
@@ -49,6 +52,7 @@ def stereo(x, width=0.0):
 
 
 def wow(x, depth=0.0025, rate=0.6, flutter=0.0006, frate=7.0):
+    if CLEAN: depth, flutter = depth * 0.3, 0.0
     n = len(x); tt = np.arange(n) / SR
     mod = depth * np.sin(2 * np.pi * rate * tt) + flutter * np.sin(2 * np.pi * frate * tt)
     idx = np.clip(np.arange(n) + mod * SR, 0, n - 1)
@@ -56,7 +60,9 @@ def wow(x, depth=0.0025, rate=0.6, flutter=0.0006, frate=7.0):
     return np.stack([np.interp(idx, np.arange(n), x[:, c]) for c in range(x.shape[1])], 1)
 
 
+NOISY = {"glitch", "static", "roomtone", "shriek", "alert"}
 def save(name, x, kind, desc, peak_db=-1.0, loop=False, rms_db=None):
+    if CLEAN and kind in NOISY: return
     x = stereo(np.asarray(x, dtype=np.float64))
     if kind in ("glitch", "riser", "static"): peak_db = min(peak_db, -3.0)
     x = fade(x, 0.002 if not loop else 0, 0.03 if not loop else 0)
