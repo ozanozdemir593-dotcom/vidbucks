@@ -1,0 +1,1634 @@
+{
+ "duration": 110.325,
+ "paras": [
+  {
+   "start": 0.0,
+   "end": 4.4,
+   "text": "Se o seu pai pedir desculpas pela primeira vez na vida... n\u00e3o aceite."
+  },
+  {
+   "start": 5.4,
+   "end": 14.2,
+   "text": "Voc\u00ea conhece o seu pai. Ele nunca errou. Nem uma vez. Quando ele gritava, a culpa era sua. Quando ele quebrava alguma coisa, a culpa tamb\u00e9m era sua."
+  },
+  {
+   "start": 15.2,
+   "end": 21.1,
+   "text": "Filhos de pais assim aprendem cedo uma coisa. O amor vem sempre com uma conta pra pagar."
+  },
+  {
+   "start": 22.1,
+   "end": 30.75,
+   "text": "E uma crian\u00e7a que aprende isso nunca dorme de verdade. Ela fica ouvindo. Os passos no corredor. O tom da voz. O barulho da chave na porta."
+  },
+  {
+   "start": 31.75,
+   "end": 40.375,
+   "text": "Ent\u00e3o, se numa noite qualquer ele bater na porta do seu quarto, sentar na beirada da cama e disser: me desculpa, filho... siga estas regras."
+  },
+  {
+   "start": 41.375,
+   "end": 49.725,
+   "text": "Regra n\u00famero um. N\u00e3o olhe nos olhos dele. O seu pai sempre desviava o olhar quando voc\u00ea chorava. Essa coisa n\u00e3o desvia. Ela quer ver."
+  },
+  {
+   "start": 50.725,
+   "end": 59.5,
+   "text": "Regra n\u00famero dois. N\u00e3o diga que est\u00e1 tudo bem. Voc\u00ea passou a vida inteira dizendo essa frase. Ela sabe. \u00c9 exatamente isso que ela veio buscar."
+  },
+  {
+   "start": 60.5,
+   "end": 69.8,
+   "text": "Regra n\u00famero tr\u00eas. Se ele pedir um abra\u00e7o, conte os dedos nas suas costas. O seu pai nunca te abra\u00e7ou. Ele n\u00e3o sabe quantos dedos uma m\u00e3o deveria ter."
+  },
+  {
+   "start": 70.8,
+   "end": 77.35,
+   "text": "Se voc\u00ea contar mais de cinco, n\u00e3o se mexa. N\u00e3o respire. Espere o rel\u00f3gio da sala bater tr\u00eas vezes."
+  },
+  {
+   "start": 78.35,
+   "end": 86.625,
+   "text": "Porque \u00e0s tr\u00eas horas, voc\u00ea vai ouvir a porta da frente abrindo. E a voz do seu pai, l\u00e1 de baixo, gritando o seu nome. Do jeito de sempre."
+  },
+  {
+   "start": 87.625,
+   "end": 95.4,
+   "text": "E voc\u00ea vai continuar parado, com aquela coisa ainda sentada na sua cama. Sorrindo. Esperando voc\u00ea dizer que est\u00e1 tudo bem."
+  },
+  {
+   "start": 96.4,
+   "end": 101.75,
+   "text": "E a\u00ed voc\u00ea vai entender. O monstro nunca foi quem gritava. Foi quem pediu desculpas."
+  },
+  {
+   "start": 102.75,
+   "end": 109.325,
+   "text": "As regras quatro e cinco est\u00e3o no v\u00eddeo completo. Inscreva-se, antes que algu\u00e9m pe\u00e7a desculpas pra voc\u00ea."
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Se o seu pai pedir desculpas pela primeira vez na vida, n\u00e3o aceite.",
+   "start": 0.0,
+   "end": 3.84
+  },
+  {
+   "text": "Voc\u00ea conhece o seu pai?",
+   "start": 5.4,
+   "end": 6.84
+  },
+  {
+   "text": "Ele nunca errou nenhuma vez.",
+   "start": 7.08,
+   "end": 8.64
+  },
+  {
+   "text": "Quando ele gritava, a culpa era sua.",
+   "start": 8.86,
+   "end": 10.6
+  },
+  {
+   "text": "Quando ele quebrava alguma coisa, a culpa tamb\u00e9m era sua.",
+   "start": 11.02,
+   "end": 13.8
+  },
+  {
+   "text": "Filhos de pais assim aprendem cedo uma coisa, o amor vem sempre com uma conta pra pagar.",
+   "start": 15.2,
+   "end": 20.64
+  },
+  {
+   "text": "E uma crian\u00e7a que aprende isso nunca dorme de verdade, ela fica ouvindo os passos no corredor, o tom da voz, o barulho da chave na porta.",
+   "start": 22.1,
+   "end": 30.36
+  },
+  {
+   "text": "Ent\u00e3o, se numa noite qualquer ele bater na porta do seu quarto, sentar na beirada da cama e disser, me desculpa, filho, siga estas regras.",
+   "start": 31.75,
+   "end": 40.09
+  },
+  {
+   "text": "Regra n\u00famero um, n\u00e3o olhe nos olhos dele.",
+   "start": 41.375,
+   "end": 43.575
+  },
+  {
+   "text": "O seu pai sempre desviava o olhar quando voc\u00ea chorava, essa coisa n\u00e3o desvia, ela quer ver.",
+   "start": 43.955,
+   "end": 49.315
+  },
+  {
+   "text": "Regra n\u00famero 2, n\u00e3o diga que est\u00e1 tudo bem, voc\u00ea passou a vida inteira dizendo essa frase, ela sabe, \u00e9 exatamente isso que ela veio buscar.",
+   "start": 50.725,
+   "end": 58.985
+  },
+  {
+   "text": "Regra n\u00famero 3.",
+   "start": 60.5,
+   "end": 61.68
+  },
+  {
+   "text": "Se ele pedir um abra\u00e7o, conte os dedos nas suas costas.",
+   "start": 62.02,
+   "end": 65.0
+  },
+  {
+   "text": "O seu pai nunca te abra\u00e7ou, ele n\u00e3o sabe quantos dedos uma m\u00e3o deveria ter.",
+   "start": 65.24,
+   "end": 69.36
+  },
+  {
+   "text": "Se voc\u00ea contar mais de cinco, n\u00e3o se mexa.",
+   "start": 70.8,
+   "end": 73.4
+  },
+  {
+   "text": "N\u00e3o respire.",
+   "start": 73.66,
+   "end": 74.32
+  },
+  {
+   "text": "Espere o rel\u00f3gio da sala bater tr\u00eas vezes.",
+   "start": 74.6,
+   "end": 76.9
+  },
+  {
+   "text": "porque \u00e0s tr\u00eas horas voc\u00ea vai ouvir a porta da frente abrindo e a voz do seu pai l\u00e1 de baixo gritando o seu nome do jeito de sempre E voc\u00ea vai continuar parado com aquela coisa ainda sentada na sua cama, sorrindo, esperando voc\u00ea dizer que est\u00e1 tudo bem.",
+   "start": 78.35,
+   "end": 94.985
+  },
+  {
+   "text": "E a\u00ed voc\u00ea vai entender, o monstro nunca foi quem gritava, foi quem pediu desculpas.",
+   "start": 96.4,
+   "end": 101.36
+  },
+  {
+   "text": "As regras 4 e 5 est\u00e3o no v\u00eddeo completo.",
+   "start": 102.75,
+   "end": 105.45
+  },
+  {
+   "text": "Inscreva -se antes que algu\u00e9m pe\u00e7a desculpas para voc\u00ea.",
+   "start": 105.83,
+   "end": 108.93
+  }
+ ],
+ "words": [
+  {
+   "w": "Se",
+   "s": 0.0,
+   "e": 0.3
+  },
+  {
+   "w": "o",
+   "s": 0.3,
+   "e": 0.4
+  },
+  {
+   "w": "seu",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "pai",
+   "s": 0.48,
+   "e": 0.7
+  },
+  {
+   "w": "pedir",
+   "s": 0.7,
+   "e": 1.0
+  },
+  {
+   "w": "desculpas",
+   "s": 1.0,
+   "e": 1.7
+  },
+  {
+   "w": "pela",
+   "s": 1.7,
+   "e": 1.9
+  },
+  {
+   "w": "primeira",
+   "s": 1.9,
+   "e": 2.28
+  },
+  {
+   "w": "vez",
+   "s": 2.28,
+   "e": 2.6
+  },
+  {
+   "w": "na",
+   "s": 2.6,
+   "e": 2.74
+  },
+  {
+   "w": "vida,",
+   "s": 2.74,
+   "e": 3.06
+  },
+  {
+   "w": "n\u00e3o",
+   "s": 3.3,
+   "e": 3.46
+  },
+  {
+   "w": "aceite.",
+   "s": 3.46,
+   "e": 3.84
+  },
+  {
+   "w": "Voc\u00ea",
+   "s": 5.4,
+   "e": 5.78
+  },
+  {
+   "w": "conhece",
+   "s": 5.78,
+   "e": 6.32
+  },
+  {
+   "w": "o",
+   "s": 6.32,
+   "e": 6.4
+  },
+  {
+   "w": "seu",
+   "s": 6.4,
+   "e": 6.5
+  },
+  {
+   "w": "pai?",
+   "s": 6.5,
+   "e": 6.84
+  },
+  {
+   "w": "Ele",
+   "s": 7.08,
+   "e": 7.2
+  },
+  {
+   "w": "nunca",
+   "s": 7.2,
+   "e": 7.46
+  },
+  {
+   "w": "errou",
+   "s": 7.46,
+   "e": 7.84
+  },
+  {
+   "w": "nenhuma",
+   "s": 7.84,
+   "e": 8.14
+  },
+  {
+   "w": "vez.",
+   "s": 8.14,
+   "e": 8.64
+  },
+  {
+   "w": "Quando",
+   "s": 8.86,
+   "e": 8.94
+  },
+  {
+   "w": "ele",
+   "s": 8.94,
+   "e": 9.12
+  },
+  {
+   "w": "gritava,",
+   "s": 9.12,
+   "e": 9.68
+  },
+  {
+   "w": "a",
+   "s": 9.76,
+   "e": 9.82
+  },
+  {
+   "w": "culpa",
+   "s": 9.82,
+   "e": 10.04
+  },
+  {
+   "w": "era",
+   "s": 10.04,
+   "e": 10.26
+  },
+  {
+   "w": "sua.",
+   "s": 10.26,
+   "e": 10.6
+  },
+  {
+   "w": "Quando",
+   "s": 11.02,
+   "e": 11.18
+  },
+  {
+   "w": "ele",
+   "s": 11.18,
+   "e": 11.32
+  },
+  {
+   "w": "quebrava",
+   "s": 11.32,
+   "e": 11.76
+  },
+  {
+   "w": "alguma",
+   "s": 11.76,
+   "e": 11.96
+  },
+  {
+   "w": "coisa,",
+   "s": 11.96,
+   "e": 12.46
+  },
+  {
+   "w": "a",
+   "s": 12.56,
+   "e": 12.66
+  },
+  {
+   "w": "culpa",
+   "s": 12.66,
+   "e": 12.9
+  },
+  {
+   "w": "tamb\u00e9m",
+   "s": 12.9,
+   "e": 13.24
+  },
+  {
+   "w": "era",
+   "s": 13.24,
+   "e": 13.5
+  },
+  {
+   "w": "sua.",
+   "s": 13.5,
+   "e": 13.8
+  },
+  {
+   "w": "Filhos",
+   "s": 15.2,
+   "e": 15.72
+  },
+  {
+   "w": "de",
+   "s": 15.72,
+   "e": 15.86
+  },
+  {
+   "w": "pais",
+   "s": 15.86,
+   "e": 16.2
+  },
+  {
+   "w": "assim",
+   "s": 16.2,
+   "e": 16.6
+  },
+  {
+   "w": "aprendem",
+   "s": 16.6,
+   "e": 17.18
+  },
+  {
+   "w": "cedo",
+   "s": 17.18,
+   "e": 17.5
+  },
+  {
+   "w": "uma",
+   "s": 17.5,
+   "e": 17.68
+  },
+  {
+   "w": "coisa,",
+   "s": 17.68,
+   "e": 18.06
+  },
+  {
+   "w": "o",
+   "s": 18.38,
+   "e": 18.62
+  },
+  {
+   "w": "amor",
+   "s": 18.62,
+   "e": 18.86
+  },
+  {
+   "w": "vem",
+   "s": 18.86,
+   "e": 19.08
+  },
+  {
+   "w": "sempre",
+   "s": 19.08,
+   "e": 19.44
+  },
+  {
+   "w": "com",
+   "s": 19.44,
+   "e": 19.64
+  },
+  {
+   "w": "uma",
+   "s": 19.64,
+   "e": 19.82
+  },
+  {
+   "w": "conta",
+   "s": 19.82,
+   "e": 20.1
+  },
+  {
+   "w": "pra",
+   "s": 20.1,
+   "e": 20.32
+  },
+  {
+   "w": "pagar.",
+   "s": 20.32,
+   "e": 20.64
+  },
+  {
+   "w": "E",
+   "s": 22.1,
+   "e": 22.38
+  },
+  {
+   "w": "uma",
+   "s": 22.38,
+   "e": 22.5
+  },
+  {
+   "w": "crian\u00e7a",
+   "s": 22.5,
+   "e": 22.88
+  },
+  {
+   "w": "que",
+   "s": 22.88,
+   "e": 23.14
+  },
+  {
+   "w": "aprende",
+   "s": 23.14,
+   "e": 23.56
+  },
+  {
+   "w": "isso",
+   "s": 23.56,
+   "e": 23.78
+  },
+  {
+   "w": "nunca",
+   "s": 23.78,
+   "e": 24.04
+  },
+  {
+   "w": "dorme",
+   "s": 24.04,
+   "e": 24.46
+  },
+  {
+   "w": "de",
+   "s": 24.46,
+   "e": 24.54
+  },
+  {
+   "w": "verdade,",
+   "s": 24.54,
+   "e": 24.98
+  },
+  {
+   "w": "ela",
+   "s": 25.34,
+   "e": 25.46
+  },
+  {
+   "w": "fica",
+   "s": 25.46,
+   "e": 25.78
+  },
+  {
+   "w": "ouvindo",
+   "s": 25.78,
+   "e": 26.32
+  },
+  {
+   "w": "os",
+   "s": 26.32,
+   "e": 26.72
+  },
+  {
+   "w": "passos",
+   "s": 26.72,
+   "e": 27.12
+  },
+  {
+   "w": "no",
+   "s": 27.12,
+   "e": 27.24
+  },
+  {
+   "w": "corredor,",
+   "s": 27.24,
+   "e": 27.78
+  },
+  {
+   "w": "o",
+   "s": 27.94,
+   "e": 28.0
+  },
+  {
+   "w": "tom",
+   "s": 28.0,
+   "e": 28.14
+  },
+  {
+   "w": "da",
+   "s": 28.14,
+   "e": 28.28
+  },
+  {
+   "w": "voz,",
+   "s": 28.28,
+   "e": 28.68
+  },
+  {
+   "w": "o",
+   "s": 29.02,
+   "e": 29.06
+  },
+  {
+   "w": "barulho",
+   "s": 29.06,
+   "e": 29.48
+  },
+  {
+   "w": "da",
+   "s": 29.48,
+   "e": 29.58
+  },
+  {
+   "w": "chave",
+   "s": 29.58,
+   "e": 29.94
+  },
+  {
+   "w": "na",
+   "s": 29.94,
+   "e": 30.08
+  },
+  {
+   "w": "porta.",
+   "s": 30.08,
+   "e": 30.36
+  },
+  {
+   "w": "Ent\u00e3o,",
+   "s": 31.75,
+   "e": 32.21
+  },
+  {
+   "w": "se",
+   "s": 32.33,
+   "e": 32.45
+  },
+  {
+   "w": "numa",
+   "s": 32.45,
+   "e": 32.61
+  },
+  {
+   "w": "noite",
+   "s": 32.61,
+   "e": 32.95
+  },
+  {
+   "w": "qualquer",
+   "s": 32.95,
+   "e": 33.19
+  },
+  {
+   "w": "ele",
+   "s": 33.19,
+   "e": 33.53
+  },
+  {
+   "w": "bater",
+   "s": 33.53,
+   "e": 33.81
+  },
+  {
+   "w": "na",
+   "s": 33.81,
+   "e": 34.01
+  },
+  {
+   "w": "porta",
+   "s": 34.01,
+   "e": 34.31
+  },
+  {
+   "w": "do",
+   "s": 34.31,
+   "e": 34.47
+  },
+  {
+   "w": "seu",
+   "s": 34.47,
+   "e": 34.61
+  },
+  {
+   "w": "quarto,",
+   "s": 34.61,
+   "e": 35.01
+  },
+  {
+   "w": "sentar",
+   "s": 35.29,
+   "e": 35.67
+  },
+  {
+   "w": "na",
+   "s": 35.67,
+   "e": 35.79
+  },
+  {
+   "w": "beirada",
+   "s": 35.79,
+   "e": 36.17
+  },
+  {
+   "w": "da",
+   "s": 36.17,
+   "e": 36.33
+  },
+  {
+   "w": "cama",
+   "s": 36.33,
+   "e": 36.63
+  },
+  {
+   "w": "e",
+   "s": 36.63,
+   "e": 36.77
+  },
+  {
+   "w": "disser,",
+   "s": 36.77,
+   "e": 37.25
+  },
+  {
+   "w": "me",
+   "s": 37.53,
+   "e": 37.65
+  },
+  {
+   "w": "desculpa,",
+   "s": 37.65,
+   "e": 38.21
+  },
+  {
+   "w": "filho,",
+   "s": 38.31,
+   "e": 38.59
+  },
+  {
+   "w": "siga",
+   "s": 38.99,
+   "e": 39.25
+  },
+  {
+   "w": "estas",
+   "s": 39.25,
+   "e": 39.41
+  },
+  {
+   "w": "regras.",
+   "s": 39.41,
+   "e": 40.09
+  },
+  {
+   "w": "Regra",
+   "s": 41.375,
+   "e": 41.855
+  },
+  {
+   "w": "n\u00famero",
+   "s": 41.855,
+   "e": 42.095
+  },
+  {
+   "w": "um,",
+   "s": 42.095,
+   "e": 42.355
+  },
+  {
+   "w": "n\u00e3o",
+   "s": 42.475,
+   "e": 42.535
+  },
+  {
+   "w": "olhe",
+   "s": 42.535,
+   "e": 42.855
+  },
+  {
+   "w": "nos",
+   "s": 42.855,
+   "e": 42.995
+  },
+  {
+   "w": "olhos",
+   "s": 42.995,
+   "e": 43.215
+  },
+  {
+   "w": "dele.",
+   "s": 43.215,
+   "e": 43.575
+  },
+  {
+   "w": "O",
+   "s": 43.955,
+   "e": 44.035
+  },
+  {
+   "w": "seu",
+   "s": 44.035,
+   "e": 44.155
+  },
+  {
+   "w": "pai",
+   "s": 44.155,
+   "e": 44.395
+  },
+  {
+   "w": "sempre",
+   "s": 44.395,
+   "e": 44.715
+  },
+  {
+   "w": "desviava",
+   "s": 44.715,
+   "e": 45.375
+  },
+  {
+   "w": "o",
+   "s": 45.375,
+   "e": 45.435
+  },
+  {
+   "w": "olhar",
+   "s": 45.435,
+   "e": 45.675
+  },
+  {
+   "w": "quando",
+   "s": 45.675,
+   "e": 45.955
+  },
+  {
+   "w": "voc\u00ea",
+   "s": 45.955,
+   "e": 46.275
+  },
+  {
+   "w": "chorava,",
+   "s": 46.275,
+   "e": 46.835
+  },
+  {
+   "w": "essa",
+   "s": 47.075,
+   "e": 47.295
+  },
+  {
+   "w": "coisa",
+   "s": 47.295,
+   "e": 47.635
+  },
+  {
+   "w": "n\u00e3o",
+   "s": 47.635,
+   "e": 47.835
+  },
+  {
+   "w": "desvia,",
+   "s": 47.835,
+   "e": 48.355
+  },
+  {
+   "w": "ela",
+   "s": 48.575,
+   "e": 48.795
+  },
+  {
+   "w": "quer",
+   "s": 48.795,
+   "e": 49.035
+  },
+  {
+   "w": "ver.",
+   "s": 49.035,
+   "e": 49.315
+  },
+  {
+   "w": "Regra",
+   "s": 50.725,
+   "e": 51.205
+  },
+  {
+   "w": "n\u00famero",
+   "s": 51.205,
+   "e": 51.405
+  },
+  {
+   "w": "2,",
+   "s": 51.405,
+   "e": 51.865
+  },
+  {
+   "w": "n\u00e3o",
+   "s": 52.125,
+   "e": 52.205
+  },
+  {
+   "w": "diga",
+   "s": 52.205,
+   "e": 52.545
+  },
+  {
+   "w": "que",
+   "s": 52.545,
+   "e": 52.645
+  },
+  {
+   "w": "est\u00e1",
+   "s": 52.645,
+   "e": 52.805
+  },
+  {
+   "w": "tudo",
+   "s": 52.805,
+   "e": 53.045
+  },
+  {
+   "w": "bem,",
+   "s": 53.045,
+   "e": 53.365
+  },
+  {
+   "w": "voc\u00ea",
+   "s": 53.685,
+   "e": 53.885
+  },
+  {
+   "w": "passou",
+   "s": 53.885,
+   "e": 54.265
+  },
+  {
+   "w": "a",
+   "s": 54.265,
+   "e": 54.385
+  },
+  {
+   "w": "vida",
+   "s": 54.385,
+   "e": 54.525
+  },
+  {
+   "w": "inteira",
+   "s": 54.525,
+   "e": 54.965
+  },
+  {
+   "w": "dizendo",
+   "s": 54.965,
+   "e": 55.225
+  },
+  {
+   "w": "essa",
+   "s": 55.225,
+   "e": 55.505
+  },
+  {
+   "w": "frase,",
+   "s": 55.505,
+   "e": 56.005
+  },
+  {
+   "w": "ela",
+   "s": 56.205,
+   "e": 56.365
+  },
+  {
+   "w": "sabe,",
+   "s": 56.365,
+   "e": 56.785
+  },
+  {
+   "w": "\u00e9",
+   "s": 57.085,
+   "e": 57.245
+  },
+  {
+   "w": "exatamente",
+   "s": 57.245,
+   "e": 57.665
+  },
+  {
+   "w": "isso",
+   "s": 57.665,
+   "e": 58.125
+  },
+  {
+   "w": "que",
+   "s": 58.125,
+   "e": 58.305
+  },
+  {
+   "w": "ela",
+   "s": 58.305,
+   "e": 58.425
+  },
+  {
+   "w": "veio",
+   "s": 58.425,
+   "e": 58.625
+  },
+  {
+   "w": "buscar.",
+   "s": 58.625,
+   "e": 58.985
+  },
+  {
+   "w": "Regra",
+   "s": 60.5,
+   "e": 61.0
+  },
+  {
+   "w": "n\u00famero",
+   "s": 61.0,
+   "e": 61.2
+  },
+  {
+   "w": "3.",
+   "s": 61.2,
+   "e": 61.68
+  },
+  {
+   "w": "Se",
+   "s": 62.02,
+   "e": 62.1
+  },
+  {
+   "w": "ele",
+   "s": 62.1,
+   "e": 62.2
+  },
+  {
+   "w": "pedir",
+   "s": 62.2,
+   "e": 62.44
+  },
+  {
+   "w": "um",
+   "s": 62.44,
+   "e": 62.66
+  },
+  {
+   "w": "abra\u00e7o,",
+   "s": 62.66,
+   "e": 63.2
+  },
+  {
+   "w": "conte",
+   "s": 63.32,
+   "e": 63.48
+  },
+  {
+   "w": "os",
+   "s": 63.48,
+   "e": 63.64
+  },
+  {
+   "w": "dedos",
+   "s": 63.64,
+   "e": 64.02
+  },
+  {
+   "w": "nas",
+   "s": 64.02,
+   "e": 64.14
+  },
+  {
+   "w": "suas",
+   "s": 64.14,
+   "e": 64.34
+  },
+  {
+   "w": "costas.",
+   "s": 64.34,
+   "e": 65.0
+  },
+  {
+   "w": "O",
+   "s": 65.24,
+   "e": 65.36
+  },
+  {
+   "w": "seu",
+   "s": 65.36,
+   "e": 65.48
+  },
+  {
+   "w": "pai",
+   "s": 65.48,
+   "e": 65.76
+  },
+  {
+   "w": "nunca",
+   "s": 65.76,
+   "e": 65.98
+  },
+  {
+   "w": "te",
+   "s": 65.98,
+   "e": 66.22
+  },
+  {
+   "w": "abra\u00e7ou,",
+   "s": 66.22,
+   "e": 66.78
+  },
+  {
+   "w": "ele",
+   "s": 66.98,
+   "e": 67.12
+  },
+  {
+   "w": "n\u00e3o",
+   "s": 67.12,
+   "e": 67.26
+  },
+  {
+   "w": "sabe",
+   "s": 67.26,
+   "e": 67.56
+  },
+  {
+   "w": "quantos",
+   "s": 67.56,
+   "e": 68.02
+  },
+  {
+   "w": "dedos",
+   "s": 68.02,
+   "e": 68.38
+  },
+  {
+   "w": "uma",
+   "s": 68.38,
+   "e": 68.52
+  },
+  {
+   "w": "m\u00e3o",
+   "s": 68.52,
+   "e": 68.74
+  },
+  {
+   "w": "deveria",
+   "s": 68.74,
+   "e": 69.2
+  },
+  {
+   "w": "ter.",
+   "s": 69.2,
+   "e": 69.36
+  },
+  {
+   "w": "Se",
+   "s": 70.8,
+   "e": 71.1
+  },
+  {
+   "w": "voc\u00ea",
+   "s": 71.1,
+   "e": 71.32
+  },
+  {
+   "w": "contar",
+   "s": 71.32,
+   "e": 71.7
+  },
+  {
+   "w": "mais",
+   "s": 71.7,
+   "e": 72.04
+  },
+  {
+   "w": "de",
+   "s": 72.04,
+   "e": 72.2
+  },
+  {
+   "w": "cinco,",
+   "s": 72.2,
+   "e": 72.54
+  },
+  {
+   "w": "n\u00e3o",
+   "s": 72.68,
+   "e": 72.76
+  },
+  {
+   "w": "se",
+   "s": 72.76,
+   "e": 72.94
+  },
+  {
+   "w": "mexa.",
+   "s": 72.94,
+   "e": 73.4
+  },
+  {
+   "w": "N\u00e3o",
+   "s": 73.66,
+   "e": 73.74
+  },
+  {
+   "w": "respire.",
+   "s": 73.74,
+   "e": 74.32
+  },
+  {
+   "w": "Espere",
+   "s": 74.6,
+   "e": 74.96
+  },
+  {
+   "w": "o",
+   "s": 74.96,
+   "e": 75.06
+  },
+  {
+   "w": "rel\u00f3gio",
+   "s": 75.06,
+   "e": 75.52
+  },
+  {
+   "w": "da",
+   "s": 75.52,
+   "e": 75.62
+  },
+  {
+   "w": "sala",
+   "s": 75.62,
+   "e": 75.86
+  },
+  {
+   "w": "bater",
+   "s": 75.86,
+   "e": 76.18
+  },
+  {
+   "w": "tr\u00eas",
+   "s": 76.18,
+   "e": 76.48
+  },
+  {
+   "w": "vezes.",
+   "s": 76.48,
+   "e": 76.9
+  },
+  {
+   "w": "porque",
+   "s": 78.35,
+   "e": 78.75
+  },
+  {
+   "w": "\u00e0s",
+   "s": 78.75,
+   "e": 78.93
+  },
+  {
+   "w": "tr\u00eas",
+   "s": 78.93,
+   "e": 79.13
+  },
+  {
+   "w": "horas",
+   "s": 79.13,
+   "e": 79.51
+  },
+  {
+   "w": "voc\u00ea",
+   "s": 79.51,
+   "e": 79.89
+  },
+  {
+   "w": "vai",
+   "s": 79.89,
+   "e": 80.05
+  },
+  {
+   "w": "ouvir",
+   "s": 80.05,
+   "e": 80.45
+  },
+  {
+   "w": "a",
+   "s": 80.45,
+   "e": 80.53
+  },
+  {
+   "w": "porta",
+   "s": 80.53,
+   "e": 80.83
+  },
+  {
+   "w": "da",
+   "s": 80.83,
+   "e": 81.01
+  },
+  {
+   "w": "frente",
+   "s": 81.01,
+   "e": 81.27
+  },
+  {
+   "w": "abrindo",
+   "s": 81.27,
+   "e": 81.77
+  },
+  {
+   "w": "e",
+   "s": 81.77,
+   "e": 82.23
+  },
+  {
+   "w": "a",
+   "s": 82.23,
+   "e": 82.31
+  },
+  {
+   "w": "voz",
+   "s": 82.31,
+   "e": 82.49
+  },
+  {
+   "w": "do",
+   "s": 82.49,
+   "e": 82.63
+  },
+  {
+   "w": "seu",
+   "s": 82.63,
+   "e": 82.79
+  },
+  {
+   "w": "pai",
+   "s": 82.79,
+   "e": 83.09
+  },
+  {
+   "w": "l\u00e1",
+   "s": 83.09,
+   "e": 83.29
+  },
+  {
+   "w": "de",
+   "s": 83.29,
+   "e": 83.39
+  },
+  {
+   "w": "baixo",
+   "s": 83.39,
+   "e": 83.77
+  },
+  {
+   "w": "gritando",
+   "s": 83.77,
+   "e": 84.29
+  },
+  {
+   "w": "o",
+   "s": 84.29,
+   "e": 84.41
+  },
+  {
+   "w": "seu",
+   "s": 84.41,
+   "e": 84.51
+  },
+  {
+   "w": "nome",
+   "s": 84.51,
+   "e": 84.93
+  },
+  {
+   "w": "do",
+   "s": 84.93,
+   "e": 85.41
+  },
+  {
+   "w": "jeito",
+   "s": 85.41,
+   "e": 85.65
+  },
+  {
+   "w": "de",
+   "s": 85.65,
+   "e": 85.89
+  },
+  {
+   "w": "sempre",
+   "s": 85.89,
+   "e": 86.29
+  },
+  {
+   "w": "E",
+   "s": 87.625,
+   "e": 87.925
+  },
+  {
+   "w": "voc\u00ea",
+   "s": 87.925,
+   "e": 88.165
+  },
+  {
+   "w": "vai",
+   "s": 88.165,
+   "e": 88.345
+  },
+  {
+   "w": "continuar",
+   "s": 88.345,
+   "e": 88.725
+  },
+  {
+   "w": "parado",
+   "s": 88.725,
+   "e": 89.405
+  },
+  {
+   "w": "com",
+   "s": 89.405,
+   "e": 89.645
+  },
+  {
+   "w": "aquela",
+   "s": 89.645,
+   "e": 89.905
+  },
+  {
+   "w": "coisa",
+   "s": 89.905,
+   "e": 90.305
+  },
+  {
+   "w": "ainda",
+   "s": 90.305,
+   "e": 90.625
+  },
+  {
+   "w": "sentada",
+   "s": 90.625,
+   "e": 91.185
+  },
+  {
+   "w": "na",
+   "s": 91.185,
+   "e": 91.305
+  },
+  {
+   "w": "sua",
+   "s": 91.305,
+   "e": 91.485
+  },
+  {
+   "w": "cama,",
+   "s": 91.485,
+   "e": 91.805
+  },
+  {
+   "w": "sorrindo,",
+   "s": 92.125,
+   "e": 92.705
+  },
+  {
+   "w": "esperando",
+   "s": 93.045,
+   "e": 93.385
+  },
+  {
+   "w": "voc\u00ea",
+   "s": 93.385,
+   "e": 93.705
+  },
+  {
+   "w": "dizer",
+   "s": 93.705,
+   "e": 94.105
+  },
+  {
+   "w": "que",
+   "s": 94.105,
+   "e": 94.305
+  },
+  {
+   "w": "est\u00e1",
+   "s": 94.305,
+   "e": 94.485
+  },
+  {
+   "w": "tudo",
+   "s": 94.485,
+   "e": 94.685
+  },
+  {
+   "w": "bem.",
+   "s": 94.685,
+   "e": 94.985
+  },
+  {
+   "w": "E",
+   "s": 96.4,
+   "e": 96.7
+  },
+  {
+   "w": "a\u00ed",
+   "s": 96.7,
+   "e": 96.84
+  },
+  {
+   "w": "voc\u00ea",
+   "s": 96.84,
+   "e": 97.14
+  },
+  {
+   "w": "vai",
+   "s": 97.14,
+   "e": 97.36
+  },
+  {
+   "w": "entender,",
+   "s": 97.36,
+   "e": 97.84
+  },
+  {
+   "w": "o",
+   "s": 98.16,
+   "e": 98.26
+  },
+  {
+   "w": "monstro",
+   "s": 98.26,
+   "e": 98.58
+  },
+  {
+   "w": "nunca",
+   "s": 98.58,
+   "e": 98.76
+  },
+  {
+   "w": "foi",
+   "s": 98.76,
+   "e": 99.04
+  },
+  {
+   "w": "quem",
+   "s": 99.04,
+   "e": 99.24
+  },
+  {
+   "w": "gritava,",
+   "s": 99.24,
+   "e": 99.82
+  },
+  {
+   "w": "foi",
+   "s": 100.08,
+   "e": 100.2
+  },
+  {
+   "w": "quem",
+   "s": 100.2,
+   "e": 100.4
+  },
+  {
+   "w": "pediu",
+   "s": 100.4,
+   "e": 100.78
+  },
+  {
+   "w": "desculpas.",
+   "s": 100.78,
+   "e": 101.36
+  },
+  {
+   "w": "As",
+   "s": 102.75,
+   "e": 103.09
+  },
+  {
+   "w": "regras",
+   "s": 103.09,
+   "e": 103.47
+  },
+  {
+   "w": "4",
+   "s": 103.47,
+   "e": 103.73
+  },
+  {
+   "w": "e",
+   "s": 103.73,
+   "e": 103.93
+  },
+  {
+   "w": "5",
+   "s": 103.93,
+   "e": 104.27
+  },
+  {
+   "w": "est\u00e3o",
+   "s": 104.27,
+   "e": 104.59
+  },
+  {
+   "w": "no",
+   "s": 104.59,
+   "e": 104.73
+  },
+  {
+   "w": "v\u00eddeo",
+   "s": 104.73,
+   "e": 104.91
+  },
+  {
+   "w": "completo.",
+   "s": 104.91,
+   "e": 105.45
+  },
+  {
+   "w": "Inscreva",
+   "s": 105.83,
+   "e": 106.47
+  },
+  {
+   "w": "-se",
+   "s": 106.47,
+   "e": 106.65
+  },
+  {
+   "w": "antes",
+   "s": 106.65,
+   "e": 106.99
+  },
+  {
+   "w": "que",
+   "s": 106.99,
+   "e": 107.19
+  },
+  {
+   "w": "algu\u00e9m",
+   "s": 107.19,
+   "e": 107.43
+  },
+  {
+   "w": "pe\u00e7a",
+   "s": 107.43,
+   "e": 107.83
+  },
+  {
+   "w": "desculpas",
+   "s": 107.83,
+   "e": 108.45
+  },
+  {
+   "w": "para",
+   "s": 108.45,
+   "e": 108.61
+  },
+  {
+   "w": "voc\u00ea.",
+   "s": 108.61,
+   "e": 108.93
+  }
+ ]
+}
